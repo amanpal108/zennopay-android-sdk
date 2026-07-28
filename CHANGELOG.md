@@ -2,6 +2,25 @@
 
 All notable changes to the Zennopay Android SDK are documented here.
 
+## Unreleased
+
+### Changed
+
+- Default API hosts now point at the canonical `zennopay.com` domain:
+  `DEFAULT_SANDBOX_BASE_URL` / `DEFAULT_STAGING_BASE_URL` →
+  `https://api.sandbox.zennopay.com` and `DEFAULT_PRODUCTION_BASE_URL` →
+  `https://api.zennopay.com`. `ZennopayConfig.SANDBOX` / `.PRODUCTION` follow.
+
+  **`api.zennopay.in` and `api.sandbox.zennopay.in` remain served
+  indefinitely.** This changes the default for future releases only — apps
+  already shipped against 0.7.0 or earlier continue to work unchanged, and no
+  migration is required. To stay on the legacy hosts explicitly, pass
+  `ZennopayConfig(apiBaseUrl = "https://api.zennopay.in")`.
+
+- The Maven coordinate is unchanged and stays **`in.zennopay:sdk`**. A
+  published groupId is a permanent artifact identity, not a URL; it does not
+  track the domain migration. Kotlin imports likewise stay `com.zennopay.sdk`.
+
 ## 0.7.0 - 2026-07-21
 
 Partner package allowlist support. The SDK now identifies the host app to the
