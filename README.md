@@ -1,6 +1,6 @@
 # Zennopay Android SDK
 
-The Android SDK for [Zennopay](https://zennopay.in) — let your app's users
+The Android SDK for [Zennopay](https://zennopay.com) — let your app's users
 scan local merchant QR codes abroad and pay from their wallet balance.
 
 The SDK presents the **PaymentSheet**: the full native pay experience — QR
@@ -47,9 +47,12 @@ dependencies {
 ```
 
 > **Namespace note:** the Maven coordinate is `in.zennopay:sdk` (the
-> reverse-DNS form of the company domain `zennopay.in`), but the Kotlin
-> import package is unchanged — you still `import com.zennopay.sdk.*`. The
-> Gradle group and the Kotlin package are intentionally independent:
+> reverse-DNS form of `zennopay.in`, the domain in use when the artifact was
+> first published). It is a permanent published identity and **does not
+> change** now that `zennopay.com` is canonical — keep depending on
+> `in.zennopay:sdk`. The Kotlin import package is likewise unchanged — you
+> still `import com.zennopay.sdk.*`. The Gradle group and the Kotlin package
+> are intentionally independent:
 >
 > ```kotlin
 > // dependency coordinate
@@ -212,14 +215,23 @@ with system light/dark.
 `ZennopayConfig` selects the environment — a value, never a code path:
 
 ```kotlin
-ZennopayConfig.SANDBOX      // https://api.sandbox.zennopay.in — SANDBOX pill shown (default)
-ZennopayConfig.PRODUCTION   // https://api.zennopay.in — real money, no sandbox chrome
+ZennopayConfig.SANDBOX      // https://api.sandbox.zennopay.com — SANDBOX pill shown (default)
+ZennopayConfig.PRODUCTION   // https://api.zennopay.com — real money, no sandbox chrome
 ZennopayConfig(apiBaseUrl = "http://10.0.2.2:3000", environment = ZennopayConfig.Environment.CUSTOM)
 ```
 
 > `ZennopayConfig.STAGING` is **deprecated** — it is a compatibility alias for
-> `ZennopayConfig.SANDBOX` (same host, `https://api.sandbox.zennopay.in`).
+> `ZennopayConfig.SANDBOX` (same host, `https://api.sandbox.zennopay.com`).
 > Existing code keeps working; migrate to `SANDBOX`.
+
+> **Domain note.** `zennopay.com` is the canonical domain and is the default
+> for new releases. The legacy hosts `api.zennopay.in` and
+> `api.sandbox.zennopay.in` remain served indefinitely — apps already shipped
+> against them keep working, and there is no forced migration. Pin a specific
+> host any time with `ZennopayConfig(apiBaseUrl = ...)`.
+>
+> The Maven coordinate stays **`in.zennopay:sdk`** — it is a published
+> artifact identity, not a URL, and does not change with the domain.
 
 ## Testing
 

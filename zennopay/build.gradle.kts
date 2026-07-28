@@ -119,13 +119,19 @@ dependencies {
 }
 
 mavenPublishing {
-    // Maven COORDINATE only. The reverse-DNS namespace for the company domain
-    // zennopay.in is `in.zennopay` (NOT com.zennopay). This is deliberately
-    // decoupled from the Kotlin source package and the Android `namespace`,
-    // which both stay `com.zennopay.sdk` — the Gradle groupId and the Kotlin
-    // package are independent and are allowed to differ. Partners depend on
+    // Maven COORDINATE only. The reverse-DNS namespace for `zennopay.in` — the
+    // domain in use when this artifact was first published — is `in.zennopay`
+    // (NOT com.zennopay). This is deliberately decoupled from the Kotlin source
+    // package and the Android `namespace`, which both stay `com.zennopay.sdk` —
+    // the Gradle groupId and the Kotlin package are independent and are allowed
+    // to differ. Partners depend on
     //   implementation("in.zennopay:sdk:0.7.0")
     // but still `import com.zennopay.sdk.*`.
+    //
+    // This coordinate is FROZEN. `zennopay.com` is now the canonical company
+    // domain, but a published Maven groupId is a permanent identity, not a URL
+    // — changing it would strand every existing dependency declaration. Do not
+    // migrate it to `com.zennopay`.
     coordinates("in.zennopay", "sdk", "0.7.0")
 
     // Register the release variant with sources + (empty) javadoc jars, both
@@ -162,7 +168,7 @@ mavenPublishing {
             developer {
                 id.set("zennopay")
                 name.set("Zennopay")
-                url.set("https://zennopay.in")
+                url.set("https://zennopay.com")
             }
         }
         scm {

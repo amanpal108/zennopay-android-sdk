@@ -92,21 +92,33 @@ data class ZennopayConfig(
          * Sandbox REST base for the SDK-facing endpoints
          * (`/v1/payment_intents/...`). The environment partners integrate and
          * test against.
+         *
+         * `zennopay.com` is the canonical domain. The previous host
+         * `https://api.sandbox.zennopay.in` remains served indefinitely, so
+         * integrations already shipped against it keep working — no action is
+         * required to stay on `.in`.
          */
-        const val DEFAULT_SANDBOX_BASE_URL: String = "https://api.sandbox.zennopay.in"
+        const val DEFAULT_SANDBOX_BASE_URL: String = "https://api.sandbox.zennopay.com"
 
-        /** Production REST base. Selected by [PRODUCTION]. */
-        const val DEFAULT_PRODUCTION_BASE_URL: String = "https://api.zennopay.in"
+        /**
+         * Production REST base. Selected by [PRODUCTION].
+         *
+         * `zennopay.com` is the canonical domain. The previous host
+         * `https://api.zennopay.in` remains served indefinitely, so
+         * integrations already shipped against it keep working — no action is
+         * required to stay on `.in`.
+         */
+        const val DEFAULT_PRODUCTION_BASE_URL: String = "https://api.zennopay.com"
 
         /**
          * Deprecated alias for [DEFAULT_SANDBOX_BASE_URL]. Now points at the
-         * sandbox host (`https://api.sandbox.zennopay.in`).
+         * sandbox host (`https://api.sandbox.zennopay.com`).
          */
         @Deprecated(
             "Use DEFAULT_SANDBOX_BASE_URL",
             ReplaceWith("ZennopayConfig.DEFAULT_SANDBOX_BASE_URL"),
         )
-        const val DEFAULT_STAGING_BASE_URL: String = "https://api.sandbox.zennopay.in"
+        const val DEFAULT_STAGING_BASE_URL: String = "https://api.sandbox.zennopay.com"
 
         /** Sandbox (default): sandbox host + SANDBOX pill. */
         val SANDBOX: ZennopayConfig =
@@ -119,7 +131,7 @@ data class ZennopayConfig(
         /**
          * Deprecated alias for [SANDBOX]. Retained so existing integrations keep
          * compiling; now resolves to the sandbox gateway
-         * (`https://api.sandbox.zennopay.in`).
+         * (`https://api.sandbox.zennopay.com`).
          */
         @Deprecated("Use SANDBOX", ReplaceWith("ZennopayConfig.SANDBOX"))
         val STAGING: ZennopayConfig = SANDBOX
